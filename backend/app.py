@@ -67,6 +67,7 @@ async def start_clock() -> None:
 async def stop_clock() -> None:
     if tick_task:
         tick_task.cancel()
+    _save_run()
 
 
 async def _clock() -> None:
