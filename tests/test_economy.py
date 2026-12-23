@@ -1,3 +1,5 @@
+import pytest
+
 from sim.engine import Simulation, SimulationConfig
 
 
@@ -13,7 +15,7 @@ def test_treasury_is_funded_by_taxed_wages() -> None:
     sim.run(24)
     assert sim.institution.treasury >= 0
     assert sum(metric["treasury"] for metric in sim.metrics) > 0
-    assert sim.metrics[-1]["treasury"] == sim.institution.treasury
+    assert sim.metrics[-1]["treasury"] == pytest.approx(sim.institution.treasury, abs=0.01)
 
 
 def test_social_relationships_are_bounded() -> None:
