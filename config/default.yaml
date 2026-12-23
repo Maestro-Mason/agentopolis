@@ -1,0 +1,11 @@
+version: 1
+seed: 7
+start_population: 100
+ticks: 200
+tick_seconds: 2.0
+daily_growth_rate: 0.10
+calendar:
+  ticks_per_day: 24
+  daylight_start: 6
+  daylight_end: 18
+
