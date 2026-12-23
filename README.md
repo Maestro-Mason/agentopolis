@@ -1,5 +1,11 @@
 # Agentopolis
 
+[![Tests](https://github.com/Maestro-Mason/agentopolis/actions/workflows/ci.yml/badge.svg)](https://github.com/Maestro-Mason/agentopolis/actions)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
+> A GPU-free civilization simulator where agents age, work, form relationships,
+> pay taxes, die, and build institutions over time.
+
 Agentopolis is an open-source, server-hosted agent-based civilization
 simulator. It combines a deterministic Python simulation kernel with a live
 graphical town view and optional OpenAI-compatible model escalation.
@@ -13,6 +19,21 @@ locations, FastAPI state APIs, a PixiJS/React world view, and a FreeLLMAPI
 adapter. Experiment execution, rich asset rendering, and many institutions are
 still under development.
 
+## See it in action
+
+The live view shows agents moving among homes, work, markets, education,
+technology, public services, and the treasury. The project is intentionally
+CPU-friendly and does not require a GPU.
+
+![Agentopolis town view](docs/images/agentopolis-town.png)
+
+## Why this project
+
+Agentopolis is a testbed for studying how local agent decisions produce
+emergent civilization-level outcomes. Every run can be seeded and replayed,
+making it useful for experiments with policy, infrastructure, education,
+economics, and urban movement.
+
 ## Quickstart
 
 ```bash
@@ -21,6 +42,15 @@ python3.12 -m venv .venv
 pip install -e '.[test]'
 python -m sim.run --config config/default.yaml --output run.json
 pytest
+```
+
+For the browser UI, install the frontend dependencies and build the static
+bundle:
+
+```bash
+cd frontend
+npm ci
+npm run build
 ```
 
 Start the service:
@@ -46,6 +76,13 @@ Contributors are especially welcome for:
 
 Please open an issue before large architectural changes. See
 `CONTRIBUTING.md`, `SECURITY.md`, and `ROADMAP.md`.
+
+## Project links
+
+- [Documentation wiki](https://github.com/Maestro-Mason/agentopolis/wiki)
+- [Open issues](https://github.com/Maestro-Mason/agentopolis/issues)
+- [Roadmap](ROADMAP.md)
+- [Launch and feedback brief](docs/LAUNCH_POST.md)
 
 ## Privacy and cost
 
