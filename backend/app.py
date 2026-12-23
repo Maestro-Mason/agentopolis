@@ -44,6 +44,19 @@ llm_provider = OpenAICompatProvider()
 tick_task: asyncio.Task[None] | None = None
 
 
+def _load_latest() -> None:
+    """Resume the most recent checkpoint, if one exists."""
+    if not DB_PATH.exists():
+        return
+    with _db() as connection:
+        row = connection.execute("SELECT payload FROM runs ORDER BY id DESC LIMIT 1").fetchone()
+    if row:
+        simulation.restore(json.loads(row[0]))
+
+
+_load_latest()
+
+
 @app.on_event("startup")
 async def start_clock() -> None:
     global tick_task
@@ -60,6 +73,7 @@ async def _clock() -> None:
     while True:
         await asyncio.sleep(simulation.config.tick_seconds)
         simulation.step(allow_beyond_limit=True)
+        _save_run()
 
 
 @app.get("/health")

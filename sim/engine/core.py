@@ -150,7 +150,22 @@ class Simulation:
             "institution": asdict(self.institution),
             "relationships": {f"{a}:{b}": value for (a, b), value in list(self.relationships.items())},
             "metrics": self.metrics,
+            "events": self.events,
         }
+
+    def restore(self, payload: dict[str, Any]) -> None:
+        """Restore durable world state while keeping the current config."""
+        self.tick = int(payload.get("tick", 0))
+        self.agents = [Agent(**item) for item in payload.get("agents", [])]
+        self.businesses = [Business(**item) for item in payload.get("businesses", [])]
+        self.institution = Institution(**payload.get("institution", {}))
+        self.relationships = {}
+        for key, value in payload.get("relationships", {}).items():
+            source, target = (int(part) for part in key.split(":", 1))
+            self.relationships[(source, target)] = float(value)
+        self.metrics = list(payload.get("metrics", []))
+        self.events = list(payload.get("events", []))
+        self.rng = random.Random(self.config.seed + self.tick)
 
     def _act(self, agent: Agent) -> None:
         self._move_agent(agent)
